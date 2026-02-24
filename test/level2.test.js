@@ -6,8 +6,8 @@ describe("Level 2 - Event and User Booking Listings", () => {
 
     test("returns active bookings sorted by endTime then startTime", () => {
       const sys = new BookingSystem();
-      sys.addUser("u1", 2);
-      sys.addEvent("e1", 5);
+      sys.addUser("u1", 999);
+      sys.addEvent("e1", 999);
 
       const b1 = sys.createBooking(0, "u1", "e1", 10, 20);
       const b2 = sys.createBooking(0, "u1", "e1", 10, 15);
@@ -22,8 +22,8 @@ describe("Level 2 - Event and User Booking Listings", () => {
 
     test("does not include expired bookings", () => {
       const sys = new BookingSystem();
-      sys.addUser("u1", 1);
-      sys.addEvent("e1", 5);
+      sys.addUser("u1", 999);
+      sys.addEvent("e1", 999);
 
       const b1 = sys.createBooking(0, "u1", "e1", 10, 20);
       sys.createBooking(0, "u1", "e1", 5, 9);
@@ -36,8 +36,8 @@ describe("Level 2 - Event and User Booking Listings", () => {
 
     test("limit works correctly", () => {
       const sys = new BookingSystem();
-      sys.addUser("u1", 1);
-      sys.addEvent("e1", 5);
+      sys.addUser("u1", 999);
+      sys.addEvent("e1", 999);
 
       sys.createBooking(0, "u1", "e1", 10, 20);
       const b2 = sys.createBooking(0, "u1", "e1", 10, 15);
@@ -49,8 +49,8 @@ describe("Level 2 - Event and User Booking Listings", () => {
 
     test("limit <= 0 returns empty array", () => {
       const sys = new BookingSystem();
-      sys.addUser("u1", 1);
-      sys.addEvent("e1", 5);
+      sys.addUser("u1", 999);
+      sys.addEvent("e1", 999);
 
       sys.createBooking(0, "u1", "e1", 10, 20);
 
@@ -63,9 +63,9 @@ describe("Level 2 - Event and User Booking Listings", () => {
 
     test("returns active bookings for a user sorted correctly", () => {
       const sys = new BookingSystem();
-      sys.addUser("u1", 2);
-      sys.addUser("u2", 2);
-      sys.addEvent("e1", 5);
+      sys.addUser("u1", 999);
+      sys.addUser("u2", 999);
+      sys.addEvent("e1", 999);
 
       const b1 = sys.createBooking(0, "u1", "e1", 10, 20);
       const b2 = sys.createBooking(0, "u1", "e1", 10, 15);
@@ -80,15 +80,15 @@ describe("Level 2 - Event and User Booking Listings", () => {
 
     test("returns empty array for non-existing user", () => {
       const sys = new BookingSystem();
-      sys.addEvent("e1", 5);
+      sys.addEvent("e1", 999);
 
       expect(sys.listUserBookings(10, "does_not_exist", 10)).toEqual([]);
     });
 
     test("respects limit for user bookings", () => {
       const sys = new BookingSystem();
-      sys.addUser("u1", 3);
-      sys.addEvent("e1", 5);
+      sys.addUser("u1", 999);
+      sys.addEvent("e1", 999);
 
       sys.createBooking(0, "u1", "e1", 10, 20);
       const b2 = sys.createBooking(0, "u1", "e1", 10, 15);

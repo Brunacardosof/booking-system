@@ -39,7 +39,25 @@ class BookingSystem {
 
     _isActive(booking, timestamp) {
         return booking.startTime <= timestamp && timestamp < booking.endTime;
-      }
+    }
+
+    _overlaps(aStart, aEnd, bStart, bEnd) {
+        return aStart < bEnd && bStart < aEnd;
+    }
+
+    _countUserOverlappingBookings(userId, startTime, endTime) {
+        return this.bookings.filter(b =>
+          b.userId === userId &&
+          this._overlaps(b.startTime, b.endTime, startTime, endTime)
+        ).length;
+    }
+
+    _countEventOverlappingBookings(eventId, startTime, endTime) {
+        return this.bookings.filter(b =>
+          b.eventId === eventId &&
+          this._overlaps(b.startTime, b.endTime, startTime, endTime)
+        ).length;
+    }
   
     // =========================
     // ===== PUBLIC METHODS ====
@@ -67,6 +85,26 @@ class BookingSystem {
   
       const event = this._findEvent(eventId);
       if (!event) return null;
+
+      // validar quota do usuário
+
+      const overlappingCount = this._countUserOverlappingBookings(
+            userId,
+            startTime,
+            endTime
+        );
+    
+      if (overlappingCount >= user.quota) return null;
+
+      //  validar capacity do evento
+      const overlappingEventCount = this._countEventOverlappingBookings(
+            eventId,
+            startTime,
+            endTime
+        );
+
+  if (overlappingEventCount >= event.capacity) return null;
+    
   
       const bookingId = this._generateBookingId();
   
