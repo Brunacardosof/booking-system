@@ -1,4 +1,9 @@
 class BookingSystem {
+
+    // =========================
+    // ===== CONSTRUCTOR =======
+    // =========================
+  
     constructor() {
       this.users = [];
       this.events = [];
@@ -6,33 +11,60 @@ class BookingSystem {
       this.nextBookingId = 1;
     }
   
+    // =========================
+    // ======== HELPERS ========
+    // =========================
+  
+    _findUser(userId) {
+      return this.users.find(u => u.id === userId);
+    }
+  
+    _findEvent(eventId) {
+      return this.events.find(e => e.id === eventId);
+    }
+  
+    _findBooking(bookingId) {
+      return this.bookings.find(b => b.id === bookingId);
+    }
+  
+    _generateBookingId() {
+      const id = "booking_" + this.nextBookingId;
+      this.nextBookingId++;
+      return id;
+    }
+  
+    _isValidInterval(startTime, endTime) {
+      return startTime < endTime;
+    }
+  
+    // =========================
+    // ===== PUBLIC METHODS ====
+    // =========================
+  
     addUser(userId, quota) {
-      const existing = this.users.find(u => u.id === userId);
-      if (existing) return false;
+      if (this._findUser(userId)) return false;
   
       this.users.push({ id: userId, quota });
       return true;
     }
   
     addEvent(eventId, capacity) {
-      const existing = this.events.find(e => e.id === eventId);
-      if (existing) return false;
+      if (this._findEvent(eventId)) return false;
   
       this.events.push({ id: eventId, capacity });
       return true;
     }
   
     createBooking(timestamp, userId, eventId, startTime, endTime) {
-      if (startTime >= endTime) return null;
+      if (!this._isValidInterval(startTime, endTime)) return null;
   
-      const user = this.users.find(u => u.id === userId);
+      const user = this._findUser(userId);
       if (!user) return null;
   
-      const event = this.events.find(e => e.id === eventId);
+      const event = this._findEvent(eventId);
       if (!event) return null;
   
-      const bookingId = "booking_" + this.nextBookingId;
-      this.nextBookingId++;
+      const bookingId = this._generateBookingId();
   
       this.bookings.push({
         id: bookingId,
@@ -46,7 +78,7 @@ class BookingSystem {
     }
   
     getBooking(timestamp, bookingId) {
-      const booking = this.bookings.find(b => b.id === bookingId);
+      const booking = this._findBooking(bookingId);
       if (!booking) return null;
   
       return JSON.stringify({
