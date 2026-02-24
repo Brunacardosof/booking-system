@@ -120,6 +120,28 @@ class BookingSystem {
         return sorted.slice(0, limit).map(b => b.id);
       }
 
+      listUserBookings(timestamp, userId, limit) {
+        if (limit <= 0) return [];
+      
+        // se o usuário não existe, retorna vazio
+        if (!this._findUser(userId)) return [];
+      
+        // 1) filtrar: do user certo + ativo no timestamp
+        const filtered = this.bookings.filter(
+          b => b.userId === userId && this._isActive(b, timestamp)
+        );
+      
+        // 2) ordenar com regras
+        const sorted = filtered.slice().sort((a, b) => {
+          if (a.endTime !== b.endTime) return a.endTime - b.endTime;
+          if (a.startTime !== b.startTime) return a.startTime - b.startTime;
+          return a.id.localeCompare(b.id);
+        });
+      
+        // 3) limitar e retornar só ids
+        return sorted.slice(0, limit).map(b => b.id);
+      }
+
   }
 
   
