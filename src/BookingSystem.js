@@ -207,6 +207,28 @@ class BookingSystem {
         return true;
       }
 
+      listUserNoShows(timestamp, userId, limit) {
+        if (limit <= 0) return [];
+      
+        const user = this._findUser(userId);
+        if (!user) return [];
+      
+        const noShows = this.bookings.filter(b =>
+          b.userId === userId &&
+          b.canceledAt === null &&
+          b.completedAt === null &&
+          timestamp >= b.endTime
+        );
+      
+        const sorted = noShows.slice().sort((a, b) => {
+          if (a.endTime !== b.endTime) return a.endTime - b.endTime;
+          if (a.startTime !== b.startTime) return a.startTime - b.startTime;
+          return a.id.localeCompare(b.id);
+        });
+      
+        return sorted.slice(0, limit).map(b => b.id);
+      }
+
   }
 
   
