@@ -21,7 +21,7 @@ All logic is implemented in-memory using arrays to focus on **core backend logic
 
 ---
 
-# 🧱 Core Data Model
+#  Core Data Model
 
 ## User
 ```js
@@ -75,11 +75,11 @@ Booking states are derived from timestamps and flags:
 
 ---
 
-# 📚 Project Evolution by Level
+#  Project Evolution by Level
 
 ---
 
-## ✅ Level 1 – Core Booking Flow
+##  Level 1 – Core Booking Flow
 
 Basic CRUD functionality:
 
@@ -97,7 +97,7 @@ Focus:
 
 ---
 
-## ✅ Level 2 – Filtering & Sorting
+##  Level 2 – Filtering & Sorting
 
 Added querying capabilities:
 
@@ -119,7 +119,7 @@ Focus:
 
 ---
 
-## ✅ Level 3 – Business Rule Enforcement
+##  Level 3 – Business Rule Enforcement
 
 Introduced real backend constraints.
 
@@ -142,9 +142,9 @@ Focus:
 
 ---
 
-## ✅ Level 4 – Completion & Historical Analysis
+##  Level 4 – Completion, Historical Tracking & Analytics
 
-Added state tracking and analytics.
+Added state tracking and analytical capabilities.
 
 ### Booking Completion
 ```js
@@ -168,15 +168,40 @@ listUserNoShows(timestamp, userId, limit)
   2. `startTime`
   3. `id`
 
+---
+
+### User Analytics 
+```js
+getUserStats(timestamp, userId)
+```
+
+Returns aggregated statistics:
+
+```json
+{
+  "active": 1,
+  "completed": 3,
+  "noShows": 2,
+  "canceled": 1
+}
+```
+
+This provides:
+
+- Current active bookings
+- Completed bookings
+- Expired bookings without completion
+- Canceled bookings
+
 Focus:
-- State transitions
-- Historical tracking
-- Expiration analysis
-- Analytical backend thinking
+- State modeling
+- Historical analysis
+- Aggregation logic
+- Backend reporting design
 
 ---
 
-# 🧠 Key Concepts Practiced
+#  Key Concepts Practiced
 
 - Object-Oriented Programming (OOP)
 - Time interval logic
@@ -215,7 +240,7 @@ booking-system/
 
 ---
 
-# 🧪 Running the Project
+#  Running the Project
 
 Install dependencies:
 

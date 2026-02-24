@@ -229,6 +229,46 @@ class BookingSystem {
         return sorted.slice(0, limit).map(b => b.id);
       }
 
+      getUserStats(timestamp, userId) {
+        const user = this._findUser(userId);
+        if (!user) return null;
+      
+        let active = 0;
+        let completed = 0;
+        let noShows = 0;
+        let canceled = 0;
+      
+        this.bookings.forEach(b => {
+          if (b.userId !== userId) return;
+      
+          if (b.canceledAt !== null) {
+            canceled++;
+            return;
+          }
+      
+          if (b.completedAt !== null) {
+            completed++;
+            return;
+          }
+      
+          if (b.startTime <= timestamp && timestamp < b.endTime) {
+            active++;
+            return;
+          }
+      
+          if (timestamp >= b.endTime) {
+            noShows++;
+          }
+        });
+      
+        return JSON.stringify({
+          active,
+          completed,
+          noShows,
+          canceled
+        });
+      }
+
   }
 
   
