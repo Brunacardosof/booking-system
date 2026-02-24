@@ -36,6 +36,10 @@ class BookingSystem {
     _isValidInterval(startTime, endTime) {
       return startTime < endTime;
     }
+
+    _isActive(booking, timestamp) {
+        return booking.startTime <= timestamp && timestamp < booking.endTime;
+      }
   
     // =========================
     // ===== PUBLIC METHODS ====
@@ -96,6 +100,28 @@ class BookingSystem {
       this.bookings.splice(index, 1);
       return true;
     }
+
+    listEventBookings(timestamp, eventId, limit) {
+        if (limit <= 0) return [];
+      
+        // 1) filtrar: do evento certo + ativo no timestamp
+        const filtered = this.bookings.filter(
+          b => b.eventId === eventId && this._isActive(b, timestamp)
+        );
+      
+        // 2) ordenar com regras
+        const sorted = filtered.slice().sort((a, b) => {
+          if (a.endTime !== b.endTime) return a.endTime - b.endTime;
+          if (a.startTime !== b.startTime) return a.startTime - b.startTime;
+          return a.id.localeCompare(b.id);
+        });
+      
+        // 3) limitar e retornar só ids
+        return sorted.slice(0, limit).map(b => b.id);
+      }
+
   }
+
+  
   
   module.exports = BookingSystem;
